@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card post-card">
+    <div class="post-meta">
+        <strong><a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a></strong>
+        <span>{{ post.created_at|date:'M d, Y H:i' }}</span>
+    </div>
+    {% if post.image %}<img class="post-image" src="{{ post.image.url }}" alt="Post image">{% endif %}
+    <p>{{ post.caption }}</p>
+    <div class="post-actions">
+        <a href="{% url 'like_post' post.pk %}">{% if liked %}♥{% else %}♡{% endif %} {{ post.likes.count }}</a>
+    </div>
+</div>
+<div class="card form-card">
+    <h3>Comments</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Comment</button>
+    </form>
+</div>
+<div class="post-list">
+    {% for comment in comments %}
+    <div class="card comment-card">
+        <div class="post-meta">
+            <strong>{{ comment.author.username }}</strong>
+            <span>{{ comment.created_at|date:'M d, Y H:i' }}</span>
+        </div>
+        <p>{{ comment.body }}</p>
+        {% if comment.author == user %}
+        <a href="{% url 'delete_comment' post.pk comment.pk %}">Delete</a>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="card empty-card">No comments yet.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card">
+    <h2>{{ profile_user.username }} is following</h2>
+    <ul class="list-stack">
+        {% for user in following %}
+        <li><a href="{% url 'profile' user.username %}">{{ user.username }}</a></li>
+        {% empty %}
+        <li>No follows yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

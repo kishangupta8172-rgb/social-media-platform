@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="section-heading">
+    <h2>Home feed</h2>
+    <a class="btn" href="{% url 'create_post' %}">Create post</a>
+</div>
+<div class="post-list">
+    {% for post in posts %}
+    <article class="card post-card">
+        <div class="post-meta">
+            <strong><a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a></strong>
+            <span>{{ post.created_at|date:'M d, Y H:i' }}</span>
+        </div>
+        {% if post.image %}<img class="post-image" src="{{ post.image.url }}" alt="Post image">{% endif %}
+        <p>{{ post.caption }}</p>
+        <div class="post-actions">
+            <a href="{% url 'like_post' post.pk %}">♥ {{ post.likes.count }}</a>
+            <a href="{% url 'post_detail' post.pk %}">💬 {{ post.comments.count }}</a>
+            {% if user == post.author %}
+            <a href="{% url 'edit_post' post.pk %}">Edit</a>
+            <a href="{% url 'delete_post' post.pk %}">Delete</a>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}
+    <div class="card empty-card">No posts yet. Follow users or create your first post.</div>
+    {% endfor %}
+</div>
+{% endblock %}

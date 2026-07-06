@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card form-card">
+    <h2>Search</h2>
+    <form method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search users or posts" class="search-input">
+        <button class="btn" type="submit">Search</button>
+    </form>
+</div>
+<div class="post-list">
+    {% if users %}
+    <div class="card">
+        <h3>Users</h3>
+        <ul class="list-stack">
+            {% for user in users %}
+            <li><a href="{% url 'profile' user.username %}">{{ user.username }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% if posts %}
+    <div class="card">
+        <h3>Posts</h3>
+        {% for post in posts %}
+        <div class="search-item">
+            <strong>{{ post.author.username }}</strong>
+            <p>{{ post.caption }}</p>
+            <a href="{% url 'post_detail' post.pk %}">Open</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if not users and not posts and query %}
+    <div class="card empty-card">No results found.</div>
+    {% endif %}
+</div>
+{% endblock %}
